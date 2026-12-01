@@ -1,12 +1,12 @@
 # Design
 
-This file is the authoritative specification for visual design, component styling, interaction states, accessibility, interface text, and motion. When another document conflicts with it on these topics, follow this file.
+This file gives the rules for the pages: visual design, styling, page content, interaction, accessibility, and motion. Write page text as [WRITING.md](./WRITING.md#page-text) describes, with the terms of its [glossary](./WRITING.md#glossary). [ARCHITECTURE.md](./ARCHITECTURE.md) says where the templates, styles, and client scripts go.
 
 The site reads like a dark code editor: near-black neutral surfaces, light text, thin borders, and dense, precise Luau lines. Code is the only colored thing on the page. Everything is instant.
 
 When this file does not cover a case, copy the closest existing pattern on the site. If no pattern fits, follow the principles below and name the new pattern in the change summary.
 
-## Principles
+## Design principles
 
 1. Code is the only color. The interface is grayscale. Hue appears only in code (identifiers, types, values), in the few semantic tags, and in Studio class icons. A reader finds code by its color without reading.
 2. Identifiers are monospace, prose is sans. Every API name, type, signature, and value uses Geist Mono, at every size. Every sentence, label, and control uses Geist. Do not use monospace for anything that is not code.
@@ -23,6 +23,8 @@ When this file does not cover a case, copy the closest existing pattern on the s
 - When TypeScript needs a token value, read it from the computed style. Do not copy token values into TypeScript.
 
 ## Building blocks
+
+_Editable list: keep its entries current without confirmation, as [AGENTS.md](../AGENTS.md#changing-the-documentation) describes._
 
 Build from these utilities before you write new styles. If one lacks a variant you need, extend it. Do not copy its declarations into a class string.
 
@@ -98,7 +100,7 @@ Semantic:
 
 ### Change marks
 
-Every place that says something was added, removed, or changed uses the same marks, in Geist Mono: `+` in `--color-success` for added, `−` in `--color-danger` for removed, and `~` in `--color-fg-faint` for changed. A mark sits before the line, row, or heading it describes in a 16px gutter (`change-mark` with `data-status`), or before a count, such as `+12 −3 ~5`. A count of 0 is a plain `0` in `--color-fg-faint` with no mark. Screen readers hear the word, such as "Removed", instead of the mark. Marks appear on Updates pages, in History lists, on Removed rows, in search, and in Statistics tables. A removed name is code in `--color-fg-muted` after a `−` mark; it is never struck through.
+Every place that says something was added, removed, or changed uses the same marks, in Geist Mono: `+` in `--color-success` for added, `−` in `--color-danger` for removed, and `~` in `--color-fg-faint` for changed. A mark sits before the line, row, or heading it describes in a 16px gutter (`change-mark` with `data-status`), or before a count, such as `+12 −3 ~5`. A count of 0 is a plain `0` in `--color-fg-faint` with no mark. Screen readers hear the word, such as "Removed", instead of the mark. Marks appear on Updates pages, in History lists, on Removed rows, in search, and in Statistics tables. A removed name is code in `--color-fg-muted` after a `−` mark. It is never struck through.
 
 Use semantic colors only for text, icons, 1px borders, and the thin bars and legend swatches of a chart. Do not fill large areas with them.
 
@@ -119,7 +121,7 @@ Use this scale. Do not use other sizes.
 
 - Use weight 400 for prose, 500 for controls, navigation, and member names, and 600 for headings and the page name. Do not use other weights.
 - Set `--text-xl` and `--text-2xl` with `-0.015em` tracking. Use the default tracking for every other size.
-- The page name is `--text-2xl`, weight 600, in `--color-fg-bright`, after a 28px icon in `--color-fg-muted`. Name a class, enum, data type, or facet in Geist Mono; name a listing in Geist. It is the one large typographic element on the page.
+- The page name is `--text-2xl`, weight 600, in `--color-fg-bright`, after a 28px icon in `--color-fg-muted`. Name a class, enum, data type, or facet in Geist Mono. Name a listing in Geist. It is the one large typographic element on the page.
 - Keep prose lines at 72 characters or fewer.
 - Use 13px for all code, including inline code inside 15px prose. Inline code gets a `--color-raised` background, `--radius-sm`, and 4px horizontal padding.
 
@@ -130,44 +132,43 @@ Use this scale. Do not use other sizes.
 - For an icon that repeats on many rows, such as tree nodes and member actions, also add it to `Icon::MASKS` and draw it as a CSS mask. A mask adds no markup to each row.
 - Use 16px icons by default, 14px icons next to 12px and 13px text, and 20px icons in section headings.
 - Use one icon for one meaning, in every place:
-
-- Class: the class's Studio icon (see [Class icons](#class-icons)), and `cube` for the Classes kind and for a class without an icon
-- Data type: `brackets-curly`
-- Enum: `list-bullets`
-- Enum item: `hash`
-- Property: `sliders-horizontal`
-- Method: `function`
-- Event: `lightning`
-- Callback: `arrow-u-up-left`
-- Index: `books`
-- Update: `git-diff`
-- Statistics: `chart-bar`
-- About: `info`
-- Contact: `envelope-simple`
-- Privacy policy: `lock-simple`
-- Tag: `tag`
-- Security level: `shield`
-- Capability: `puzzle-piece`
-- Thread safety: `git-fork`
-- Memory category: `memory`
-- Property category: `folders`
-- Search: `magnifying-glass`
-- Loading: `circle-notch`
-- Filter menu: `funnel-simple`
-- Copy a link: `link-simple`
-- Copied: `check`
-- Copy a code sample: `copy`
-- Wrap the lines of a code sample: `arrow-u-down-left`
-- History: `clock-counter-clockwise`
-- Open on Creator Hub, and a prose link that leaves the site: `arrow-square-out`
-- Disclosure: `caret-right`
-- Close: `x`
+    - Class: the class's Studio icon (see [Class icons](#class-icons)), and `cube` for the Classes kind and for a class without an icon
+    - Data type: `brackets-curly`
+    - Enum: `list-bullets`
+    - Enum item: `hash`
+    - Property: `sliders-horizontal`
+    - Method: `function`
+    - Event: `lightning`
+    - Callback: `arrow-u-up-left`
+    - Index: `books`
+    - Update: `git-diff`
+    - Statistics: `chart-bar`
+    - About: `info`
+    - Contact: `envelope-simple`
+    - Privacy policy: `lock-simple`
+    - Tag: `tag`
+    - Security level: `shield`
+    - Capability: `puzzle-piece`
+    - Thread safety: `git-fork`
+    - Memory category: `memory`
+    - Property category: `folders`
+    - Search: `magnifying-glass`
+    - Loading: `circle-notch`
+    - Filter menu: `funnel-simple`
+    - Copy a link: `link-simple`
+    - Copied: `check`
+    - Copy a code sample: `copy`
+    - Wrap the lines of a code sample: `arrow-u-down-left`
+    - History: `clock-counter-clockwise`
+    - Open on Creator Hub, and a prose link that leaves the site: `arrow-square-out`
+    - Disclosure: `caret-right`
+    - Close: `x`
 
 - Give decorative icons and separators such as `›` `aria-hidden="true"`. Give every icon-only control an accessible name.
 
 ### Class icons
 
-- Every class that exists in the current build shows its Roblox Studio Explorer icon next to its name: on its page title, in the class tree, in Index rows, in search results, and in Updates headings. The icons keep their Studio colors; they are the only icons that are not white or gray.
+- Every class that exists in the current build shows its Roblox Studio Explorer icon next to its name: on its page title, in the class tree, in Index rows, in search results, and in Updates headings. The icons keep their Studio colors. They are the only icons that are not white or gray.
 - The site has a single dark theme, so it uses Studio's dark icons.
 - A class without its own icon uses the icon of its nearest superclass that has one, then Studio's generic `Class` icon. Removed classes, which have no page, keep `cube`.
 - The `gen` task packs the icons into one sprite, `src/generated/class-icons.png`. An element shows a class icon with the `class-icon` utility and the class's sprite cell in an inline `--icon` style. A `kind-icon` with `data-kind="Class"` and an `--icon` style, and a class tree link with an `--icon` style, switch to the sprite on their own, so rows add no markup beyond the style.
@@ -234,7 +235,7 @@ Every page except the home page is built from the same parts, in the same order,
 1. Breadcrumbs: the pages above this one, starting with Home, as `--color-fg-muted` links separated by `›` in `--color-fg-faint`. Class pages list the Classes listing, then the inheritance path from the root class to the parent, in Geist Mono `--color-code-type`. The breadcrumbs do not repeat the current page.
 2. The page icon and page name, as described in [Typography](#typography). On classes, enums, and documented data types, the title row ends with the "Open on Creator Hub" icon action, the same 24px action that members use, aligned with the member actions on the right edge of the content column.
 3. A one-sentence lead, on listings and facet pages. Class and enum pages show their description in this place instead, when the API docs have one.
-4. Tags, then facts, as `--color-fg-faint` labels with `--color-fg-muted` values. Classes show memory category, own members, inherited members, subclasses, siblings, and uses, then, in a second row, how many of their own members each audience can use: "Game scripts", "Plugins only", "Command bar only", and "Roblox only". Each member counts once, under the most open audience that its security allows, as the search filter `access:` does. Subclasses counts direct subclasses only. Siblings counts the classes that share the class's superclass, including the class itself; for a root class, it counts the root classes. Enums show items and uses. Data types show kind, Luau type, and uses. Facets show kind and uses.
+4. Tags, then facts, as `--color-fg-faint` labels with `--color-fg-muted` values. Classes show memory category, own members, inherited members, subclasses, siblings, and uses, then, in a second row, how many of their own members each audience can use: "Game scripts", "Plugins only", "Command bar only", and "Roblox only". Each member counts once, under the most open audience that its security allows, as the search filter `access:` does. Subclasses counts direct subclasses only. Siblings counts the classes that share the class's superclass, including the class itself. For a root class, it counts the root classes. Enums show items and uses. Data types show kind, Luau type, and uses. Facets show kind and uses.
 5. The sticky filter, right below the header. Every listing and detail page has one. Its field shows the number of rows inside its right edge: "205 total" or "12 of 205".
 6. Sections, each with an `h2` made of a 20px icon, the title, and the count in `--color-fg-faint`.
 
@@ -246,7 +247,7 @@ The Classes listing shows the whole class tree, fully expanded.
 - The second row holds the 28px member kind chips and the "Collapse all" button at its right edge.
 - There is no separate security select. Security levels are tags in the Filter menu, so excluding "Roblox script security" and "Roblox engine security" shows what game and plugin scripts can use.
 - The "Filter" menu button shows a count badge with the number of active tag filters, counting hidden inherited members as one. It opens an anchored popover menu, 320px wide and aligned to the right edge of the button, on `--color-overlay` with `--radius-lg`, that fades and slides 4px in. It opens on the side of the button with more room and never grows past the viewport: the tag list scrolls instead. While it is open, the page keeps its height and scroll position, so filtering never moves the menu or the members around it.
-- The menu starts with an "Inherited members" switch row and the "Required tags" Any/All segmented control. Below them, it lists every tag chip that a member on the page shows, grouped under Tags, Security, Thread safety, Capabilities, and Other, with the number of members that show it. Rows under Capabilities drop the repeated prefix, so "Capabilities: Basic" reads "Basic" and "Read capabilities: Basic" reads "Read: Basic"; screen readers still hear the full label. Each row has two 24px toggles: require, with a check icon, and exclude, with a prohibit icon in `--color-danger`. Turning one on turns the other off. An excluded tag's label is struck through in `--color-fg-faint`.
+- The menu starts with an "Inherited members" switch row and the "Required tags" Any/All segmented control. Below them, it lists every tag chip that a member on the page shows, grouped under Tags, Security, Thread safety, Capabilities, and Other, with the number of members that show it. Rows under Capabilities drop the repeated prefix, so "Capabilities: Basic" reads "Basic" and "Read capabilities: Basic" reads "Read: Basic". Screen readers still hear the full label. Each row has two 24px toggles: require, with a check icon, and exclude, with a prohibit icon in `--color-danger`. Turning one on turns the other off. An excluded tag's label is struck through in `--color-fg-faint`.
 - A member is shown when it has any required tag (Any) or every required tag (All), and none of the excluded tags. The menu ends with a one-line explanation of this rule and a "Reset" button.
 - The page builds the tag list and each member's `data-tags` keys when it is prerendered. Keys are the chip labels in lowercase kebab case, such as `read-only` or `capabilities-basic`.
 
@@ -260,7 +261,7 @@ The Classes listing shows the whole class tree, fully expanded.
 - Inside a property group, group properties by their category, such as Appearance or Behavior, under a 12px heading. The heading reads "Property category" in `--color-fg-faint`, then the category name in `--color-fg-muted`, which links to the category's Index page. Align it with the signatures.
 - Sort members alphabetically within a group, reading runs of digits as numbers, so `AnimationId2` comes before `AnimationId10`. Every name list on the site sorts the same way. Put deprecated members last, with the name in `--color-fg-muted`.
 - Show each member as plain text on the page, not in a box: the Luau signature on the first line, then its description, then tags, then its parameters and return value, then notes such as the preferred replacement. Enum items follow the same order, without parameters. Separate members with 16px of whitespace only. Do not add a border, a background, or a radius to a member.
-- Methods, events, and callbacks show every parameter from the dump in a "Parameters" table, and methods and callbacks show their return type in a "Returns" table. Omit "Returns" when a method returns nothing. The first column holds code written as in the signature: the type-annotated parameter with its default, such as `priority: number? = 2000`, under a "Parameter" heading, or the return type under a "Type" heading. When any row has a description, add a Description column and split the table 35% code to 65% description (45% to 55% below 640px), so descriptions get the room; code wraps inside its column. When no row has a description, show the code column alone at full width. Descriptions are `--color-fg-muted` prose.
+- Methods, events, and callbacks show every parameter from the dump in a "Parameters" table, and methods and callbacks show their return type in a "Returns" table. Omit "Returns" when a method returns nothing. The first column holds code written as in the signature: the type-annotated parameter with its default, such as `priority: number? = 2000`, under a "Parameter" heading, or the return type under a "Type" heading. When any row has a description, add a Description column and split the table 35% code to 65% description (45% to 55% below 640px), so descriptions get the room. Code wraps inside its column. When no row has a description, show the code column alone at full width. Descriptions are `--color-fg-muted` prose.
 - Set these tables in `--text-sm` with a caption in `--color-fg-muted` at weight 500, column headings in `--color-fg-faint` at weight 500, a 1px `--color-line` border with `--radius-md`, and a 1px `--color-line` rule between rows. Pad cells 6px by 12px. They are the only bordered element inside a member.
 - Each member has two actions, shown on hover and focus: copy a link to the member, and open the member on Creator Hub.
 - Give every member of the current class an anchor in the form `#Property-Name`, `#Method-Name`, `#Event-Name`, or `#Callback-Name`. An inherited member links to the anchor on its own class page.
@@ -315,7 +316,7 @@ The Index section collects everything that the `gen` task derives from the dump 
 - The header link is "Index", at `/index/`. The Index page lists every facet value in sections, with the number of uses next to each one, and a filter for all of them.
 - Every section has a listing at `/index/types/`, `/index/tags/`, `/index/property-categories/`, `/index/security-levels/`, `/index/capabilities/`, `/index/thread-safety/`, or `/index/memory-categories/`. Append the encoded value name and a trailing slash for its detail page. Class and enum pages follow the same listing/detail pattern at `/classes/Name/` and `/enums/Name/`.
 - Keep trailing slashes on internal page URLs because each page is built as a directory containing `index.html`. File assets keep their extensions without a trailing slash. Query strings and fragments follow the page's slash.
-- Index section headings and sidebar group names link to their listings. Listing pages link back to Index; detail pages link back to Index and their section. Each listing has its own URL-backed name filter.
+- Index section headings and sidebar group names link to their listings. Listing pages link back to Index. Detail pages link back to Index and their section. Each listing has its own URL-backed name filter.
 - A facet page names the value in Geist Mono as its `h1`, says in one sentence what the page lists, and shows its facts: the kind, the number of uses, and, for a tag, the chip that members show, or, for a security level, the thread identities that can use it.
 - A facet page lists its uses in sections in this order: Classes, Enums, Enum items, Properties, Methods, Events, Callbacks. Each row shows the kind icon and the name as code. When only reading or only writing a property needs the value, the row says "Read access" or "Write access".
 - The `gen` task builds the facets into `api.json`. Pages only read them.
@@ -336,13 +337,13 @@ About, Contact, and Privacy policy are site pages at `/about/`, `/contact/`, and
 
 - A site page has breadcrumbs, the page icon, the page name in Geist, and a one-sentence lead. Each section has an `h2` in `--text-lg` with no icon or count, followed by `--text-base` prose in `--color-fg` with the `doc-text` link, code, and list styles.
 - A site page has no sidebar, right rail, or filter.
-- Write the text once in `src/site/content/`. The page and its Markdown version both render from that text.
+- Write the text once in `crates/site/src/site_pages.rs`. The page and its Markdown version both render from that text.
 
 ### Updates
 
 The Updates section shows how the API changed from each version in `roblox-versions.json` to the next. The `dump:update` task writes one diff per version to `diffs/`, and the `gen` task builds the pages from those diffs.
 
-- The header link is "Updates", at `/updates/`. Each update has a page at `/updates/<version>/`, such as `/updates/0.744.0.7441077/`. The sidebar lists every update, newest first, grouped by year and then by month of its publish date. Year and month rows are sticky disclosure rows in Geist, like the Index sidebar groups, and end with their number of updates in `--color-fg-faint`. Each update row shows its version and its publish date, such as "Oct 05", in `--color-fg-faint`, and its upload name, such as `version-7062aec9dbe74b14`, in a tooltip. Update rows have no icon, so the full version fits next to the date. Only the year and month that hold the current update are open; on the Updates listing, only the newest year and month are open. Every other year and month starts collapsed. The sidebar filter also matches the upload name.
+- The header link is "Updates", at `/updates/`. Each update has a page at `/updates/<version>/`, such as `/updates/0.744.0.7441077/`. The sidebar lists every update, newest first, grouped by year and then by month of its publish date. Year and month rows are sticky disclosure rows in Geist, like the Index sidebar groups, and end with their number of updates in `--color-fg-faint`. Each update row shows its version and its publish date, such as "Oct 05", in `--color-fg-faint`, and its upload name, such as `version-7062aec9dbe74b14`, in a tooltip. Update rows have no icon, so the full version fits next to the date. Only the year and month that hold the current update are open. On the Updates listing, only the newest year and month are open. Every other year and month starts collapsed. The sidebar filter also matches the upload name.
 - The Updates listing summarizes the 10 newest updates, newest first, and lists older updates under "Earlier updates". It does not repeat their diffs, which can run to tens of thousands of elements: each update page holds its own. Each summary splits the update into the same groups as an update page under `h3` headings named like the rail, such as "Class additions", and lists every class or enum in the group as a row: the kind icon, the name in `--color-code-type`, and, in `--text-xs` `--color-fg-faint`, its members or items added, removed, and changed after their `+`, `−`, and `~` marks, or "Details changed" or "Description changed". The row links to the class or enum on the update page. Each update is a section whose `h2` holds the `git-diff` icon, the version in Geist Mono as a link to its page, and the publish date in `--color-fg-faint`. Its facts follow: the version it is compared with, and the number of added, removed, and changed items.
 - An update page names the version in Geist Mono as its `h1`, says in one sentence which two versions it compares, and shows its facts with the publish date first. The Added, Removed, and Changed facts write their counts after their marks. It groups changes into a Classes section and an Enums section. Each section splits its classes or enums into Additions (added), Removals (removed), and Changes (everything else: added, removed, or changed members or enum items, changed details, and description changes), in that order, under `h3` headings in `--text-base` that start with the group's `+`, `−`, or `~` mark and end with their count in `--color-fg-faint`, with a 1px `--color-line-subtle` rule below. The Updates listing marks its group headings the same way, and each "Earlier updates" row ends with its added, removed, and changed counts after their marks, or "Rebuild". Empty groups are omitted. The rail lists each group, such as "Class additions", with its classes or enums.
 - Changes read like a unified diff. Each changed class or enum is a group under an `h4` heading: its mark (`+` added, `−` removed, `~` otherwise), the kind icon, then the name in `--color-code-type`, linked to its page, or, when it was removed and not added back, to its row on `/index/removed/`. A changed superclass links the same way.
@@ -366,7 +367,7 @@ The Statistics page, at `/stats/`, shows numbers that the `gen` task computes fr
 - The header link is "Statistics". The page has breadcrumbs, the `chart-bar` icon, the page name in Geist, a one-sentence lead, and facts: the version, the oldest tracked version, and the number of updates. It has a right rail with one link per section and no sidebar or filter.
 - Each section has an `h2` in `--text-lg` with no icon or count, as on site pages, and an optional `--color-fg-muted` lead.
 - Counts is a table of current, removed, and total classes, services, properties, methods, events, callbacks, enums, enum items, and data types, with a total row. Services are the classes tagged Service: their row is indented under Classes, has no icon, and is left out of the total. Removed counts what an update removed since the oldest tracked version and no later update added back, so it says so above the table. Its counts follow their `−` mark.
-- Records are tables of Statistic, Value, and Items, without Items when no record in the group lists any, grouped into Classes, Members, Enums and types, Averages, Names, History, Release rhythm, Deprecations, Comebacks, and Signature changes. Records split by kind: each record about members exists once for properties, methods, events, and callbacks, and enum items get their own, never a mixed "member" record. Each "most", "longest", or "highest" record has its opposite next to it, unless the opposite would repeat it. A value with a unit, such as days, writes the unit after it in `--color-fg-faint`, singular for 1. The Value column sizes to its content and never wraps; Statistic takes 34% and Items the rest. Where the table is narrower than 512px, as on phones, each record stacks: the statistic and its value on one line, the items below at full width. A removed item is code in `--color-fg-muted` after a `−` mark that links to its Removed row, as described in [History](#history). A shared name, such as the most common property name, is unlinked code. Every record lists every item that ties for it, as code linked like a signature. An item name breaks only after a `.`, `:`, or `(`, through `<wbr>`, and inside a name only when one part is wider than the column. More than 8 items collapse into a disclosure that names their number, such as "80 parameters". More than 40 tied items are not listed: the Items cell names their number in `--color-fg-muted`, such as "428 classes".
+- Records are tables of Statistic, Value, and Items, without Items when no record in the group lists any, grouped into Classes, Members, Enums and types, Averages, Names, History, Release rhythm, Deprecations, Comebacks, and Signature changes. Records split by kind: each record about members exists once for properties, methods, events, and callbacks, and enum items get their own, never a mixed "member" record. Each "most", "longest", or "highest" record has its opposite next to it, unless the opposite would repeat it. A value with a unit, such as days, writes the unit after it in `--color-fg-faint`, singular for 1. The Value column sizes to its content and never wraps. Statistic takes 34% and Items the rest. Where the table is narrower than 512px, as on phones, each record stacks: the statistic and its value on one line, the items below at full width. A removed item is code in `--color-fg-muted` after a `−` mark that links to its Removed row, as described in [History](#history). A shared name, such as the most common property name, is unlinked code. Every record lists every item that ties for it, as code linked like a signature. An item name breaks only after a `.`, `:`, or `(`, through `<wbr>`, and inside a name only when one part is wider than the column. More than 8 items collapse into a disclosure that names their number, such as "80 parameters". More than 40 tied items are not listed: the Items cell names their number in `--color-fg-muted`, such as "428 classes".
 - Deprecations, Comebacks, and Signature changes start with a table of counts by kind, one column per kind. A kind that a count does not apply to shows `–` in `--color-fg-faint`.
 - Statistics tables use the `stat-table` utility: `--text-sm`, a 1px `--color-line` border with `--radius-md`, `--color-fg-faint` column headings at weight 500, a rule between rows, 6px by 12px cells, and right-aligned tabular numbers. A table wider than the column scrolls inside its border, never the page.
 - Comebacks also lists each pair of updates that removed and restored items. Access starts with a table of the current members by audience and kind. Access, Tags, Capabilities, Descriptions, and Growth by class are tables of what each year changed and of the current API. An update in these tables is its version in Geist Mono, linked to its page, then its date in `--text-xs` `--color-fg-faint`. Tag and capability names are identifiers in `--color-fg` that link to their Index pages. In Growth by class, a removed class is `--color-fg-muted` code after a `−` mark that links to its row on `/index/removed/`.
@@ -384,7 +385,7 @@ The Statistics page, at `/stats/`, shows numbers that the `gen` task computes fr
 - Charts over updates draw a 1px `--color-line-subtle` vertical line at the first update of each year and label years on the bottom, each label after a short `--color-line` tick. Year labels that would touch hide: the build measures each label against five chart widths (328, 368, 440, 560, and 680px) and marks it with `data-fit`, and container queries on the `chart` utility show each level from its width up, so phones show fewer years than desktops with no JavaScript. Visible labels never collide, and a 40px gutter on the right keeps the last year inside the chart.
 - A line chart labels its current value at the end of the line, in the right gutter, in `--text-xs` `--color-fg` at weight 500.
 - An added and removed chart draws a dashed 1px `--color-fg-muted` line at the average added per update and another at the average removed, each at its value rounded to one decimal and labeled "Average" and that value in `--text-xs` `--color-fg-muted` at the left edge, above the added line and below the removed line. An average that rounds to 0 has no line. The table under the charts lists each total and average.
-- A column chart labels each column's value above it in `--text-xs` `--color-fg-muted` when the label fits its column, with the same `data-fit` levels; the highest and lowest values are always labeled, and a label at the edge of the chart aligns with its column's outer edge instead of its center. Column names on the bottom thin out the same way. Every value is also in the tooltip and the table.
+- A column chart labels each column's value above it in `--text-xs` `--color-fg-muted` when the label fits its column, with the same `data-fit` levels. The highest and lowest values are always labeled, and a label at the edge of the chart aligns with its column's outer edge instead of its center. Column names on the bottom thin out the same way. Every value is also in the tooltip and the table.
 - When one bar is more than twice the next tallest, the axis stops at the next tallest, the bar is cut at the axis, and its value sits at the end of the bar in `--text-xs` `--color-fg-muted`.
 - Each update is a column that shows a tooltip with its version, date, and values, and fills with `--color-hover` on hover.
 
@@ -392,9 +393,16 @@ The Statistics page, at `/stats/`, shows numbers that the `gen` task computes fr
 
 The `gen` task reads every update, oldest first, and records each update that touched each class, enum, member, and enum item.
 
-- A member of the current class, an enum item, and the header of a class or enum page end with a History disclosure when the Updates history knows the item. Inherited members do not have one; their own class page does. It is collapsed by default and works without JavaScript.
+- A member of the current class, an enum item, and the header of a class or enum page end with a History disclosure when the Updates history knows the item. Inherited members do not have one. Their own class page does. It is collapsed by default and works without JavaScript.
 - Its summary reads "History" in `--color-fg-muted`, after a 14px `clock-counter-clockwise` icon and before the number of entries in `--color-fg-faint` and a `caret-right` that rotates when it opens.
-- Open, it lists every update that touched the item, newest first. Each row starts with a change mark under the history icon (`+` when the update added the item, `−` when it removed it, `~` otherwise), so the text lines up with the summary text. Then it shows the version in Geist Mono as a link, the publish date in `--text-xs` `--color-fg-faint`, and what happened in `--color-fg-muted`, as one line of short phrases in this order: "Added" in `--color-success` or "Removed" in `--color-danger`; for a class or enum, its members or items as marked counts, such as "+2 ~1 members, 1 deprecated" or "−3 items", with deprecations in `--color-warning`; "Deprecated" or "No longer deprecated"; each detail that changed, on the item itself or, for a class or enum, on any of its members or items, such as "security updated", "type updated", "default value updated", or "signature updated"; the number of tags added and removed, such as "2 tags added"; and "description updated". A change with no known detail reads "Changed". The link opens the exact change on the update page, so the history does not repeat what changed. When the item already existed in the oldest tracked version, the list ends with "Added: not recorded" and that version, in `--color-fg-faint`.
+- Open, it lists every update that touched the item, newest first. Each row starts with a change mark under the history icon (`+` when the update added the item, `−` when it removed it, `~` otherwise), so the text lines up with the summary text. Then it shows the version in Geist Mono as a link, the publish date in `--text-xs` `--color-fg-faint`, and what happened in `--color-fg-muted`, as one line of short phrases in this order:
+    - "Added" in `--color-success` or "Removed" in `--color-danger`
+    - For a class or enum, its members or items as marked counts, such as "+2 ~1 members, 1 deprecated" or "−3 items", with deprecations in `--color-warning`
+    - "Deprecated" or "No longer deprecated"
+    - Each detail that changed, on the item itself or, for a class or enum, on any of its members or items, such as "security updated", "type updated", "default value updated", or "signature updated"
+    - The number of tags added and removed, such as "2 tags added"
+    - "description updated"
+- In a history row, a change with no known detail reads "Changed". The link opens the exact change on the update page, so the history does not repeat what changed. When the item already existed in the oldest tracked version, the list ends with "Added: not recorded" and that version, in `--color-fg-faint`.
 - Every change line on an update page has an anchor: `Class-Part` for a class or enum heading, and `Class-Part.Size` or `Enum-Material.Grass` for a member or enum item. The line opened by its anchor shows the same 2px `--color-fg-muted` bar as a member.
 - A change counts as "Changed" only when its signature or another API detail changed. A description change alone is "Description changed".
 - A Deprecated tag shows the date of the update that deprecated the item after its label, in `--color-fg-faint`, and that version and date in its tooltip. When the deprecation predates the tracked history, the tag has no date and its tooltip says so.
@@ -450,7 +458,7 @@ The `gen` task reads every update, oldest first, and records each update that to
 
 ## Motion
 
-Motion must feel immediate. If the reader can notice that they are waiting for an animation, the animation is too slow. Follow the animation performance rules in `AGENTS.md`.
+Motion must feel immediate. If the reader can notice that they are waiting for an animation, the animation is too slow.
 
 - `--duration-instant` (60ms): press feedback
 - `--duration-fast` (100ms): hover color, tooltips, and icon swaps
@@ -480,7 +488,21 @@ What does not move:
 - Sidebar items, members, and search results. Do not stagger or fade them in.
 - Anything that the reader did not trigger. There is no load animation and no idle animation.
 
-Under `prefers-reduced-motion: reduce`, nothing moves or scales. Fades may remain at `--duration-fast` or shorter.
+### Motion limits
+
+- Animate only `transform` and `opacity`. Hover and focus feedback may also transition `color`, `background-color`, and `border-color`.
+- List each transitioned property. Never use `transition: all`.
+- Do not animate layout properties, such as `width`, `height`, `top`, `margin`, or `padding`. Do not animate `filter`, `backdrop-filter`, or `box-shadow`.
+- Use CSS transitions. Animate the entrance and exit of `<dialog>` and `popover` elements with `@starting-style` and `transition-behavior: allow-discrete`, not JavaScript.
+- Use the Web Animations API only when CSS cannot express an animation. Do not add an animation library.
+- Do not run `requestAnimationFrame` loops, and do not drive animations from scroll or resize listeners.
+- Apply `will-change` only to an element while it animates.
+- Use only the duration and easing tokens. No transition is longer than 160ms.
+
+### Reduced motion
+
+- Under `prefers-reduced-motion: reduce`, nothing moves or scales. Fades may remain at `--duration-fast` or shorter.
+- Respect `prefers-reduced-motion` only through the single guard in `src/styles/base.css`. Do not query it anywhere else.
 
 ## Accessibility
 
@@ -494,14 +516,19 @@ Under `prefers-reduced-motion: reduce`, nothing moves or scales. Fades may remai
 - Do not give a list `role="img"`. A share chart is a named list.
 - On touch screens, give an inline link that is its own line of text, such as a breadcrumb, enough padding to reach a 36px hit area.
 - Give `role="listbox"` only to an element that holds options. When a combobox has no options to show, set `aria-expanded="false"`.
-- Make every action available from the keyboard, and keep the focus order the same as the visual order. The one exception is the right rail, which comes before the content so that it renders early; the skip link takes keyboard readers past the sidebar and the rail.
+- Make every action available from the keyboard, and keep the focus order the same as the visual order. The one exception is the right rail, which comes before the content so that it renders early. The skip link takes keyboard readers past the sidebar and the rail.
 
-## Writing
+## Design checklist
 
-- Use sentence case for all interface text. Keep API names exactly as Roblox writes them, such as `GetTouchingParts` and `BasePart`.
-- Use these terms consistently: class, data type, enum, enum item, member, property, method, event, callback, parameter, return value.
-- Start a button label with a verb, such as "Copy link".
-- Write an error as what happened, then what the reader can do. Do not apologize.
-- Do not join metadata with middle dots. Put each value in its own element.
-- Use digits for numbers and the ellipsis character "…" for truncation. Do not use exclamation marks.
-- Write dates in UTC with a three-letter month, a two-digit day, and a four-digit year, such as "Oct 05, 2026". Where the year is already shown, as in the Updates sidebar, drop it: "Oct 05". Write a month on its own with three letters too, such as "Oct".
+Review each changed page at 360px, 1024px, and 1280px wide, with and without JavaScript.
+
+- [ ] The change follows the [Design principles](#design-principles). Code is the only color, and identifiers are in Geist Mono.
+- [ ] All values come from the tokens in `src/styles/theme.css`, and the change reuses the [Building blocks](#building-blocks). A new pattern has a name and a reason in the change summary.
+- [ ] Each icon has one meaning and is in `Icon::ALL`. Decorative icons are hidden from screen readers.
+- [ ] The page renders, links, and expands without JavaScript, and nothing moves after it paints.
+- [ ] Every filter is in the URL, and every filter count is in the prerendered HTML.
+- [ ] Each applicable state exists and matches the other controls: hover, pressed, focus-visible, selected, disabled, empty, and not found.
+- [ ] Text and focus rings meet the contrast in [Accessibility](#accessibility). Every action works from the keyboard, and every icon-only control has a name.
+- [ ] Motion follows [Motion limits](#motion-limits), and nothing moves under reduced motion.
+- [ ] Descriptions and code samples come only from the API docs.
+- [ ] No browser-drawn control, `title` attribute, or native dialog appears.
