@@ -1,12 +1,16 @@
 name: Dependabot
 
-on: pull_request
+on:
+    pull_request:
+    push:
+        branches:
+            - main
 
 permissions: {}
 
 jobs:
     auto-merge:
-        if: github.event.pull_request.user.login == 'dependabot[bot]'
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
         runs-on: ubuntu-slim
         timeout-minutes: 5
         permissions:
@@ -17,3 +21,37 @@ jobs:
               env:
                   GH_TOKEN: ${{ github.token }}
                   PR_URL: ${{ github.event.pull_request.html_url }}
+
+    update-behind:
+        if: github.event_name == 'push'
+        runs-on: ubuntu-slim
+        timeout-minutes: 10
+        permissions:
+            actions: write
+            contents: write
+            pull-requests: write
+        steps:
+            - run: |
+                  prs=$(gh api "repos/$REPOSITORY/pulls?state=open&base=main&per_page=100" --jq '.[] | select(.user.login == "dependabot[bot]") | .number')
+                  for pr in $prs; do
+                      state=$(gh api "repos/$REPOSITORY/pulls/$pr" --jq .mergeable_state)
+                      for attempt in $(seq 10); do
+                          [ "$state" != unknown ] && break
+                          sleep 3
+                          state=$(gh api "repos/$REPOSITORY/pulls/$pr" --jq .mergeable_state)
+                      done
+                      [ "$state" = behind ] || continue
+                      old=$(gh api "repos/$REPOSITORY/pulls/$pr" --jq .head.sha)
+                      gh api -X PUT "repos/$REPOSITORY/pulls/$pr/update-branch" -f expected_head_sha="$old" || continue
+                      for attempt in $(seq 20); do
+                          new=$(gh api "repos/$REPOSITORY/pulls/$pr" --jq .head.sha)
+                          [ "$new" != "$old" ] && break
+                          sleep 3
+                      done
+                      [ "$new" != "$old" ] || continue
+                      branch=$(gh api "repos/$REPOSITORY/pulls/$pr" --jq .head.ref)
+                      gh workflow run ci.yml --repo "$REPOSITORY" --ref "$branch" -f scope=changed
+                  done
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  REPOSITORY: ${{ github.repository }}
