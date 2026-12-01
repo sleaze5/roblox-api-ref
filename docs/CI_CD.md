@@ -60,10 +60,10 @@ _Editable list: keep its entries current without confirmation, as [AGENTS.md](..
 Workflows:
 
 - CI, `ci.yml`: runs on every push to a branch other than `main`, every fork pull request, and by hand, where it checks everything or only what changed. `generate` runs on every change, `clippy` when Rust changed, and `rust-test` when Rust or the data changed. After `generate`, `format` runs on every change, because `bun fmt` sorts Tailwind classes with `src/generated/fonts.css`. `web-check` runs when Rust or the client changed. `web-test` and `site`, which builds `dist/` and runs the browser tests, run for any change other than Markdown. `build` sums up the result.
-- Check for a new Roblox version, `release.yml`: runs every hour and by hand, as [Roblox updates](#roblox-updates) describes.
+- Check for a new Roblox version, `release.yml`: runs every hour at minute 23 and by hand, as [Roblox updates](#roblox-updates) describes. GitHub drops many scheduled runs at minute 0.
 - Update dependencies, `deps.yml`: runs every Monday and by hand, as [Dependencies](#dependencies) describes.
 - Warm caches, `cache.yml`: saves the caches on `main`, as [Caches](#caches) describes.
-- Dependabot, `dependabot.yml`: turns on auto-merge for Dependabot pull requests, so that they merge when CI passes.
+- Dependabot, `dependabot.yml`: turns on auto-merge for Dependabot pull requests, so that they merge when CI passes. After each push to `main`, it updates each Dependabot pull request that is behind `main` and starts CI on it, because `main` accepts only branches that are up to date.
 
 Actions:
 
