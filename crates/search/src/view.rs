@@ -228,8 +228,7 @@ pub fn render_view(engine: &Engine, input: &str) -> String {
 		.query
 		.words
 		.first()
-		.map(|word| word.to_lowercase())
-		.unwrap_or_default();
+		.map_or_default(|word| word.to_lowercase());
 	let index = engine.index();
 	let mut json = Json::new();
 	json.raw("{\"u\":[");

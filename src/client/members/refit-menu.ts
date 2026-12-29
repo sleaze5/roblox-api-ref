@@ -3,7 +3,7 @@ export function refitWhileOpen(popover: HTMLElement): void {
 	const refit = () => {
 		frame = 0
 		popover.style.maxHeight = "none"
-		void popover.offsetHeight
+		popover.getBoundingClientRect()
 		popover.style.removeProperty("max-height")
 	}
 	const schedule = () => {

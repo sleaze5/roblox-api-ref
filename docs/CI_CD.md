@@ -94,7 +94,7 @@ Caches make CI faster without changing its result.
 
 - Dependabot updates the GitHub Actions, the packages in `package.json`, and the crates in `Cargo.toml` every week, within the same major version.
 - Dependabot cannot update npm aliases, such as `vite`, and `vite-plus` must move with that alias, so Dependabot ignores both. It also ignores the Bun version and the Rust toolchain.
-- `deps:update` updates each package in `package.json`, and the Bun version in `devEngines`, to the newest release with the same major version. It skips deprecated releases. A prerelease moves along its own line, such as `2.0.0-rc.15` to `2.0.0-rc.16`, or to the stable release of the same version. It also moves `rust-toolchain.toml` to the newest stable Rust, and `rust-version` in `Cargo.toml` with it.
+- `deps:update` updates each package in `package.json`, and the Bun version in `devEngines`, to the newest release with the same major version. It skips deprecated releases. It sets the `vite` alias to the version that the new `vite-plus` depends on. A prerelease moves along its own line, such as `2.0.0-rc.15` to `2.0.0-rc.16`, or to the stable release of the same version. It also moves `rust-toolchain.toml` to the newest stable Rust, and `rust-version` in `Cargo.toml` with it.
 - `bun scripts/deps/update.ts --uncovered` updates only what Dependabot ignores. Update dependencies runs it every Monday. A run that a person starts updates everything, including `cargo update`. The workflow lands the commit through the `deps/update` branch.
 - Pin `wasm-bindgen` and `wasm-bindgen-cli-support` to the same exact version, because the generated glue must match the library.
 - `package.json` is the only place that names the Bun version.

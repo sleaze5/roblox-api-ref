@@ -2,7 +2,7 @@ import { join } from "node:path"
 import { parseArgs } from "node:util"
 import { rootDir } from "../paths.ts"
 import { skippedPackages } from "./dependabot.ts"
-import { fetchVersions } from "./npm-versions.ts"
+import { fetchDependencySpec, fetchVersions } from "./npm-versions.ts"
 import {
 	fetchStableRust,
 	setRustVersion,
@@ -78,7 +78,7 @@ async function upgradeSection(
 		return
 	}
 	const specs = Object.entries(section)
-		.filter(([key]) => skipped?.has(key) ?? true)
+		.filter(([key]) => key !== "vite" && (skipped?.has(key) ?? true))
 		.map(([key, spec]) => ({ key, spec: parseSpec(key, spec) }))
 	const results = await Promise.all(
 		specs.map(({ key, spec }) => upgrade(key, spec.name, spec.version)),
@@ -88,6 +88,29 @@ async function upgradeSection(
 			section[key] = spec.format(version)
 		})
 	})
+}
+
+async function matchViteToVitePlus(): Promise<void> {
+	const vitePlus = manifest.devDependencies?.["vite-plus"]
+	if (vitePlus === undefined) {
+		throw new Error("package.json does not list vite-plus.")
+	}
+	const next = await fetchDependencySpec("vite-plus", vitePlus, "vite")
+	for (const section of [manifest.devDependencies, manifest.overrides]) {
+		const current = section?.["vite"]
+		if (section !== undefined && current !== undefined && current !== next) {
+			record(
+				{
+					label: "vite",
+					from: parseSpec("vite", current).version,
+					to: parseSpec("vite", next).version,
+				},
+				() => {
+					section["vite"] = next
+				},
+			)
+		}
+	}
 }
 
 async function upgradePackageManager(): Promise<void> {
@@ -128,6 +151,7 @@ async function upgradeRust(): Promise<void> {
 await upgradeSection(manifest.dependencies)
 await upgradeSection(manifest.devDependencies)
 await upgradeSection(manifest.overrides)
+await matchViteToVitePlus()
 await upgradePackageManager()
 await upgradeRust()
 
