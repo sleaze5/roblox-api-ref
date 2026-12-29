@@ -416,7 +416,11 @@ fn calls_an_update_without_changes_a_rebuild() {
 
 #[test]
 fn lists_the_tags_of_added_members_in_update_markdown() {
-	let update = &CX.updates[0];
+	let update = CX
+		.updates
+		.iter()
+		.find(|update| update.version == "0.751.0.7511587")
+		.expect("a tracked update");
 	let content = markdown(&update_href(&update.version));
 	assert!(
 		content
