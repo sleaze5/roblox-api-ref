@@ -1,3 +1,4 @@
+use std::future::ready;
 use std::io::Read;
 
 pub type Result<T> = std::result::Result<T, String>;
@@ -14,13 +15,15 @@ impl RangeReader for MemoryReader {
 		self.0.len() as u64
 	}
 
-	async fn read(&self, start: u64, end: u64) -> Result<Vec<u8>> {
-		usize::try_from(start)
-			.ok()
-			.zip(usize::try_from(end).ok())
-			.and_then(|(start, end)| self.0.get(start..end))
-			.map(<[u8]>::to_vec)
-			.ok_or_else(|| format!("Bytes {start}..{end} are out of range."))
+	fn read(&self, start: u64, end: u64) -> impl Future<Output = Result<Vec<u8>>> + Send {
+		ready(
+			usize::try_from(start)
+				.ok()
+				.zip(usize::try_from(end).ok())
+				.and_then(|(start, end)| self.0.get(start..end))
+				.map(<[u8]>::to_vec)
+				.ok_or_else(|| format!("Bytes {start}..{end} are out of range.")),
+		)
 	}
 }
 

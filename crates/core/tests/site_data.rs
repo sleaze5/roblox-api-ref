@@ -250,7 +250,7 @@ fn type_names(ty: &ApiType) -> Vec<&str> {
 #[test]
 fn lists_the_members_that_use_a_class_as_their_type() {
 	let usages = &SITE.api.classes["BasePart"].used_by;
-	assert!(!usages.is_empty());
+	assert_ne!(usages.as_slice(), []);
 	for usage in usages {
 		let member = SITE.api.classes[&usage.class_name]
 			.members

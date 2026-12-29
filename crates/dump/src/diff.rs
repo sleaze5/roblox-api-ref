@@ -493,7 +493,7 @@ mod tests {
 			vec![class("Part", vec![property("Anchored", &json!({}))], None)],
 			json!([]),
 		);
-		assert!(diff_dump(&same, &same.clone()).is_empty());
+		assert_eq!(diff_dump(&same, &same.clone()), [] as [DumpChange; 0]);
 	}
 
 	#[test]
@@ -558,7 +558,7 @@ mod tests {
 
 	#[test]
 	fn ignores_the_order_of_tags_and_of_object_keys() {
-		assert!(
+		assert_eq!(
 			diff_dump(
 				&dump(
 					vec![class(
@@ -576,11 +576,11 @@ mod tests {
 					)],
 					json!([])
 				),
-			)
-			.is_empty()
+			),
+			[] as [DumpChange; 0]
 		);
 		let reordered = json!({ "Write": "None", "Read": "None" });
-		assert!(
+		assert_eq!(
 			diff_dump(
 				&dump(
 					vec![class("Part", vec![property("Size", &json!({}))], None)],
@@ -594,8 +594,8 @@ mod tests {
 					)],
 					json!([])
 				),
-			)
-			.is_empty()
+			),
+			[] as [DumpChange; 0]
 		);
 	}
 
@@ -684,8 +684,9 @@ mod tests {
 	#[test]
 	fn finds_no_description_changes_when_the_descriptions_match() {
 		let dump = documented();
-		assert!(
-			diff_descriptions((&dump, &docs(&json!({}))), (&dump, &docs(&json!({})))).is_empty()
+		assert_eq!(
+			diff_descriptions((&dump, &docs(&json!({}))), (&dump, &docs(&json!({})))),
+			[] as [DescriptionChange; 0]
 		);
 	}
 
@@ -729,8 +730,9 @@ mod tests {
 		let before = documented();
 		let mut after = before.clone();
 		after["Classes"][0]["Members"] = json!([]);
-		assert!(
-			diff_descriptions((&before, &docs(&json!({}))), (&after, &docs(&json!({})))).is_empty()
+		assert_eq!(
+			diff_descriptions((&before, &docs(&json!({}))), (&after, &docs(&json!({})))),
+			[] as [DescriptionChange; 0]
 		);
 	}
 }

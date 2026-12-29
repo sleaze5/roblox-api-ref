@@ -154,7 +154,7 @@ pub fn period_hint(period: &PeriodTrend, label: &dyn Fn(&PeriodTrend) -> String)
 }
 
 pub fn first_letter(label: &str) -> String {
-	label.chars().next().map(String::from).unwrap_or_default()
+	label.chars().next().map_or_default(String::from)
 }
 
 pub fn month_trends(months: &[PeriodTrend]) -> Markup {

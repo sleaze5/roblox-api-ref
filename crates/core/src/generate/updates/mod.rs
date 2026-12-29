@@ -325,7 +325,7 @@ mod tests {
 	fn texts(
 		details: &[DescriptionDetail],
 	) -> Vec<(DescriptionPart, ChangeStatus, String, String)> {
-		let text = |doc: &Option<Vec<DocNode>>| doc.as_deref().map(doc_text).unwrap_or_default();
+		let text = |doc: &Option<Vec<DocNode>>| doc.as_deref().map_or_default(doc_text);
 		details
 			.iter()
 			.map(|detail| {
@@ -439,7 +439,7 @@ mod tests {
 			}]),
 			&json!([]),
 		);
-		assert!(result.owners.is_empty());
+		assert_eq!(result.owners, [] as [OwnerChanges; 0]);
 		assert_eq!(result.counts, counts(0, 0, 0));
 	}
 

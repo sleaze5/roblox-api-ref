@@ -160,8 +160,8 @@ mod tests {
 
 	#[test]
 	fn ignores_short_hashes_and_ordinary_names() {
-		assert!(versions("7062").is_empty());
-		assert!(versions("Part").is_empty());
+		assert_eq!(versions("7062"), [] as [String; 0]);
+		assert_eq!(versions("Part"), [] as [String; 0]);
 	}
 
 	#[test]
@@ -170,6 +170,6 @@ mod tests {
 		assert_eq!(removed("Instance:isA"), ["isA"]);
 		assert_eq!(removed("Enum.Material.Old"), ["Old"]);
 		assert_eq!(removed("Instance."), ["isA"]);
-		assert!(removed("is:class isA").is_empty());
+		assert_eq!(removed("is:class isA"), [] as [String; 0]);
 	}
 }

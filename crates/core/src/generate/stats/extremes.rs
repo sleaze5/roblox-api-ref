@@ -206,7 +206,7 @@ mod tests {
 	fn is_empty_when_nothing_is_measured() {
 		let record = highest(info("test", "Test", "A test record."), Vec::new());
 		assert!(record.value.abs() < f64::EPSILON);
-		assert!(record.items.is_empty());
+		assert_eq!(record.items, [] as [StatRef; 0]);
 	}
 
 	#[test]
@@ -220,7 +220,7 @@ mod tests {
 			info("test", "Test", "A test record."),
 			class_measures(&measures),
 		);
-		assert!(record.items.is_empty());
+		assert_eq!(record.items, [] as [StatRef; 0]);
 		let ties = record.ties.expect("the tied classes are counted");
 		assert_eq!(ties.count, 50);
 		assert!(matches!(ties.sample, StatRef::Class { .. }));

@@ -407,7 +407,7 @@ fn calls_an_update_without_changes_a_rebuild() {
 		.iter()
 		.find(|update| update.version == "0.47.0.391")
 		.expect("a backfilled update");
-	assert!(update.owners.is_empty());
+	assert_eq!(update.owners, [] as [rapi_core::model::OwnerChanges; 0]);
 	assert_eq!(update.description_count, None);
 	let content = markdown(&update_href(&update.version));
 	assert!(content.contains("A rebuild of the Roblox Engine API"));
@@ -542,14 +542,14 @@ fn keeps_the_text_of_a_historical_signature_but_drops_links_to_removed_pages() {
 		))
 		.contains(&"Anchored".to_owned())
 	);
-	assert!(
+	assert_eq!(
 		linked_texts(&change_parts(
 			&CX,
 			"BasePart",
 			ChangedValue::Member(live),
 			false
-		))
-		.is_empty()
+		)),
+		[] as [String; 0]
 	);
 }
 
@@ -570,14 +570,14 @@ fn keeps_live_enum_item_links() {
 		)),
 		["Material", "Grass"]
 	);
-	assert!(
+	assert_eq!(
 		linked_texts(&change_parts(
 			&CX,
 			"Material",
 			ChangedValue::EnumItem(grass),
 			false
-		))
-		.is_empty()
+		)),
+		[] as [String; 0]
 	);
 }
 

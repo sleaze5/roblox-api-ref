@@ -337,8 +337,7 @@ impl HistoryTable {
 		let mut removed: Vec<(RemovedValue, HistoryEvent)> = self
 			.removed
 			.get(owner)
-			.map(|items| items.values().cloned().collect())
-			.unwrap_or_default();
+			.map_or_default(|items| items.values().cloned().collect());
 		removed.sort_by(|a, b| b.1.published.cmp(&a.1.published));
 		removed
 	}
