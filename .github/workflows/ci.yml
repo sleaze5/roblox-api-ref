@@ -150,6 +150,7 @@ jobs:
             - run: bun vp run test:browser
 
     build:
+        name: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork) && 'build' || 'build (runs on push)' }}
         needs: [changes, format, clippy, rust-test, generate, web-check, web-test, site]
         if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork)
         runs-on: ubuntu-slim
